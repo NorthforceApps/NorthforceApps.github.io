@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The landing page for GPS Logger follow links (https://northforceapps.com/follow?c=CODE).
+       On an Android phone with the app the link never reaches this page: it is a verified App Link
+       (.well-known/assetlinks.json) and opens the app's Follow editor. Everyone else lands here.
+       The URL carries a share code, so this page has no analytics tag and is not indexed. -->
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Follow on GPS Logger | Northforce Apps</title>
+  <meta property="og:title" content="Follow my live location on GPS Logger">
+  <meta property="og:description" content="Open in GPS Logger for Android to follow along. You can stop following at any time.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --paper: #fbf8ef;
+      --bone: #efe9d8;
+      --ink: #1b1d18;
+      --muted: #6b6f66;
+      --forest: #287743;
+      --forest-deep: #1e5a33;
+      --line: rgba(40, 119, 67, 0.16);
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15170f; --bone: #22251c; --ink: #ece8dc; --muted: #a3a79b; --forest: #6cc58a; --forest-deep: #8fd8a6; --line: rgba(108, 197, 138, 0.22); }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    main { width: min(30rem, calc(100% - 32px)); margin: 0 auto; padding: 12vh 0 64px; }
+    .mark { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forest); }
+    h1 { font-size: 1.7rem; line-height: 1.2; margin: 12px 0 8px; }
+    p { line-height: 1.5; color: var(--muted); margin: 0 0 16px; }
+    .code { margin: 24px 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--bone); text-align: center; }
+    .code small { display: block; color: var(--muted); font-size: 0.8rem; margin-bottom: 6px; }
+    .code strong { font-size: 2rem; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
+    .btn { display: block; text-align: center; padding: 14px 18px; border-radius: 999px; font-weight: 600; text-decoration: none; margin: 0 0 12px; }
+    .primary { background: var(--forest); color: #fff; }
+    .secondary { border: 1px solid var(--line); color: var(--forest-deep); }
+    .hidden { display: none; }
+    footer { margin-top: 32px; font-size: 0.85rem; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">GPS Logger</div>
+    <h1 id="title">Follow along live</h1>
+    <p id="lede">Someone invited you to follow their live location in GPS Logger for Android.</p>
+
+    <div class="code" id="codeBox">
+      <small id="codeLabel">Follow code</small>
+      <strong id="code">—</strong>
+    </div>
+    <p id="noCode" class="hidden">This link has no follow code. Ask for the link again, or for the code itself.</p>
+
+    <a class="btn primary hidden" id="open" href="#">Open in GPS Logger</a>
+    <a class="btn secondary" id="get" href="https://play.google.com/store/apps/details?id=com.northforceapps.gpslogger&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dfollow_link%26utm_campaign%3Dfollow">Get GPS Logger on Google Play</a>
+    <p id="manual">Already installed? In GPS Logger tap Follow on Home and enter the code.</p>
+
+    <footer><a href="/gpslogger/">About GPS Logger</a> · <a href="/gpslogger/privacy.html">Privacy</a></footer>
+  </main>
+  <script>
+    (function () {
+      var PKG = "com.northforceapps.gpslogger";
+      var T = {
+        en: ["Follow along live", "Someone invited you to follow their live location in GPS Logger for Android.", "Follow code", "Open in GPS Logger", "Get GPS Logger on Google Play", "Already installed? In GPS Logger tap Follow on Home and enter the code.", "This link has no follow code. Ask for the link again, or for the code itself.", "Follow %s live"],
+        de: ["Live mitverfolgen", "Jemand lädt dich ein, seinem Live-Standort in GPS Logger für Android zu folgen.", "Folgecode", "In GPS Logger öffnen", "GPS Logger bei Google Play", "Schon installiert? Tippe in GPS Logger auf der Startseite auf Folgen und gib den Code ein.", "Dieser Link enthält keinen Folgecode. Bitte um den Link oder den Code selbst.", "%s live folgen"],
+        es: ["Sigue en directo", "Alguien te invita a seguir su ubicación en directo en GPS Logger para Android.", "Código de seguimiento", "Abrir en GPS Logger", "Consigue GPS Logger en Google Play", "¿Ya la tienes? En GPS Logger toca Seguir en Inicio e introduce el código.", "Este enlace no contiene un código de seguimiento. Pide el enlace de nuevo o el código.", "Sigue a %s en directo"],
+        fr: ["Suivre en direct", "Quelqu’un vous invite à suivre sa position en direct dans GPS Logger pour Android.", "Code de suivi", "Ouvrir dans GPS Logger", "Obtenir GPS Logger sur Google Play", "Déjà installée ? Dans GPS Logger, touchez Suivre sur l’accueil et saisissez le code.", "Ce lien ne contient pas de code de suivi. Redemandez le lien ou le code.", "Suivre %s en direct"],
+        pt: ["Acompanhe ao vivo", "Alguém convidou você a acompanhar a localização ao vivo no GPS Logger para Android.", "Código de acompanhamento", "Abrir no GPS Logger", "Baixe o GPS Logger no Google Play", "Já tem o app? No GPS Logger toque em Seguir na tela inicial e digite o código.", "Este link não contém um código. Peça o link de novo ou o próprio código.", "Acompanhe %s ao vivo"],
+        ja: ["ライブでフォロー", "Android 用 GPS Logger でライブ位置情報をフォローするよう招待されました。", "フォローコード", "GPS Logger で開く", "Google Play で GPS Logger を入手", "インストール済みの場合は、GPS Logger のホームで「フォロー」をタップしてコードを入力してください。", "このリンクにはフォローコードが含まれていません。リンクかコードをもう一度もらってください。", "%s をライブでフォロー"],
+        zh: ["实时关注", "有人邀请你在 Android 版 GPS Logger 中关注其实时位置。", "关注代码", "在 GPS Logger 中打开", "在 Google Play 获取 GPS Logger", "已安装？在 GPS Logger 首页点按“关注”并输入代码。", "此链接不包含关注代码。请重新索要链接或代码。", "实时关注 %s"]
+      };
+      var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+      var t = T[lang] || T.en;
+      document.documentElement.lang = T[lang] ? lang : "en";
+
+      var q = new URLSearchParams(location.search);
+      var code = (q.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      var name = (q.get("n") || "").trim().slice(0, 24);
+      var valid = code.length >= 4 && code.length <= 8;
+
+      function set(id, text) { document.getElementById(id).textContent = text; }
+      set("title", name ? t[7].replace("%s", name) : t[0]);
+      set("lede", t[1]);
+      set("codeLabel", t[2]);
+      set("open", t[3]);
+      set("get", t[4]);
+      set("manual", t[5]);
+      set("noCode", t[6]);
+
+      if (!valid) {
+        document.getElementById("codeBox").classList.add("hidden");
+        document.getElementById("noCode").classList.remove("hidden");
+        document.getElementById("manual").classList.add("hidden");
+        return;
+      }
+      set("code", code.length === 8 ? code.slice(0, 4) + " " + code.slice(4) : code);
+
+      // Android: an explicit intent opens the app even where the App Link is not verified (a link
+      // opened inside a browser tab); without the app, Chrome falls back to the Play listing.
+      if (/Android/i.test(navigator.userAgent)) {
+        var play = document.getElementById("get").href;
+        var open = document.getElementById("open");
+        open.href = "intent://northforceapps.com/follow" + location.search +
+          "#Intent;scheme=https;package=" + PKG +
+          ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+        open.classList.remove("hidden");
+      }
+    })();
+  </script>
+</body>
+</html>

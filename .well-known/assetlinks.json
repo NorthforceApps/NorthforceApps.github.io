@@ -1,0 +1,23 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.northforceapps.gpslogger",
+      "sha256_cert_fingerprints": [
+        "32:44:DE:DD:7C:6A:82:6A:7E:0D:B4:02:19:F5:3E:CF:4B:72:F0:EB:93:05:31:39:85:B5:DF:A7:93:10:73:E5",
+        "AF:E9:A6:AC:3A:AD:11:EF:86:CF:82:AE:F4:07:DD:96:66:69:C0:63:0E:32:29:E4:80:9D:A3:98:A1:B2:C8:AE"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.northforceapps.gpslogger.debug",
+      "sha256_cert_fingerprints": [
+        "EA:3B:AB:73:DC:EE:74:BD:D8:42:2F:6F:D1:CF:01:75:14:D2:51:06:A3:BF:99:89:08:6A:89:DA:67:53:5D:50"
+      ]
+    }
+  }
+]
