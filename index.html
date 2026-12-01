@@ -10,21 +10,25 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Northforce Apps — Free Android apps, with optional Pro</title>
-  <meta name="description" content="Android apps from Northforce Apps. Every app is free to use, with an optional Pro upgrade. Location, camera and microphone stay on your phone unless you choose to share or export.">
+  <title>Northforce Apps — Privacy-First Android Utilities, Free to Use</title>
+  <meta name="description" content="Independent Android apps from Northforce Apps: RemoteMic, WebCam, CueLoop, GPS Logger, and Camera Sudoku. Free to use with optional Pro upgrades and on-device privacy.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://northforceapps.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Northforce Apps">
-  <meta property="og:description" content="Free Android apps with optional Pro upgrades. GPS Logger, CueLoop, RemoteMic, WebCam, Camera Sudoku.">
+  <meta property="og:site_name" content="Northforce Apps">
+  <meta property="og:title" content="Northforce Apps — Privacy-First Android Apps">
+  <meta property="og:description" content="Free Android apps with optional Pro upgrades: RemoteMic, WebCam, CueLoop, GPS Logger, and Camera Sudoku.">
   <meta property="og:url" content="https://northforceapps.com/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://northforceapps.com/remotemic/assets/feature_graphic.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Northforce Apps — Privacy-First Android Apps">
+  <meta name="twitter:description" content="Free Android apps with optional Pro upgrades: RemoteMic, WebCam, CueLoop, GPS Logger, and Camera Sudoku.">
   <style>
     :root {
       --paper: #fbf8ef;
       --bone: #efe9d8;
       --ink: #1b1d18;
-      --muted: #6b6f66;
+      --muted: #5a5e55;
       --forest: #287743;
       --forest-deep: #1e5a33;
       --line: rgba(40, 119, 67, 0.16);
@@ -36,90 +40,148 @@
     body { min-height: 100vh; }
     a { color: inherit; text-decoration: none; }
     a:hover { color: var(--forest-deep); }
-    .wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 72px 0 96px; }
-    .mark { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forest); }
-    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 18px 0 16px; max-width: 16ch; }
-    .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.55; margin: 0 0 40px; max-width: 42ch; }
+    .wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 88px; }
+    .mark { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forest); margin: 0; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 5vw, 2.9rem); line-height: 1.1; margin: 14px 0 16px; }
+    .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.58; margin: 0 0 36px; max-width: 54ch; }
     ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
     li { border-bottom: 1px solid var(--line); }
-    .app { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: 20px 0; align-items: baseline; }
-    .name { font-weight: 650; font-size: 1.05rem; }
-    .actions { display: flex; gap: 14px; }
-    .blurb { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-    .go { color: var(--forest); font-size: 0.9rem; }
-    footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+    .app { display: grid; grid-template-columns: 52px 1fr auto; gap: 6px 18px; padding: 20px 0; align-items: center; }
+    .app-icon { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 12px; display: block; border: 1px solid var(--line); background: var(--bone); }
+    .name { font-weight: 650; font-size: 1.08rem; }
+    .name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .blurb { grid-column: 2 / -1; color: var(--muted); font-size: 0.95rem; line-height: 1.48; }
+    .go { color: var(--forest); font-size: 0.9rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; }
+    .go:hover { background: var(--bone); }
+    .go-play { background: var(--forest); color: #fff; }
+    .go-play:hover { background: var(--forest-deep); color: #fff; }
+    .about { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.96rem; line-height: 1.6; }
+    .about h2 { color: var(--ink); font-family: var(--serif); font-size: 1.45rem; font-weight: 600; margin: 0 0 12px; }
+    .about p { margin: 0 0 12px; }
+    .about a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     footer a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 560px) {
+      .app { grid-template-columns: 44px 1fr; }
+      .app-icon { width: 44px; height: 44px; grid-row: 1 / 2; }
+      .actions { grid-column: 1 / -1; margin-top: 6px; }
+      .blurb { grid-column: 1 / -1; }
+    }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://northforceapps.com/#organization",
     "name": "Northforce Apps",
+    "alternateName": "NorthforceApps",
     "url": "https://northforceapps.com/",
     "email": "northforceapps@protonmail.com",
-    "description": "Free Android apps with optional Pro upgrades. Location, camera and microphone stay on the device unless the user chooses to share or export."
+    "description": "Independent Android app studio building free-to-use utility apps with optional Pro upgrades. Location, camera, and microphone stay on the device unless the user chooses to share or export.",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=Northforce+Apps"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://northforceapps.com/#website",
+    "url": "https://northforceapps.com/",
+    "name": "Northforce Apps",
+    "alternateName": "NorthforceApps",
+    "publisher": {
+      "@id": "https://northforceapps.com/#organization"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Android apps by Northforce Apps",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "RemoteMic", "url": "https://northforceapps.com/remotemic/" },
+      { "@type": "ListItem", "position": 2, "name": "WebCam", "url": "https://northforceapps.com/webcam/" },
+      { "@type": "ListItem", "position": 3, "name": "CueLoop", "url": "https://northforceapps.com/cue-loop/" },
+      { "@type": "ListItem", "position": 4, "name": "GPS Logger", "url": "https://northforceapps.com/gpslogger/" },
+      { "@type": "ListItem", "position": 5, "name": "Camera Sudoku", "url": "https://northforceapps.com/camerasudoku/" }
+    ]
   }
   </script>
 </head>
 <body>
   <main class="wrap">
-    <p class="mark">Northforce Apps</p>
-    <h1>Useful Android apps, free to use.</h1>
-    <p class="lead">Every app is free to use, with an optional Pro upgrade when you want more. Location, camera, and microphone stay on the phone unless you turn on sharing or export it yourself. Each app's privacy page says exactly what it collects.</p>
+    <p class="mark">Independent Android Studio</p>
+    <h1>Northforce Apps</h1>
+    <p class="lead">Practical Android utilities built to work locally on your phone. Every app is free to try with an optional Pro upgrade — no accounts required, and your location, camera, and microphone stay on your device unless you explicitly share or export them.</p>
     <ul>
       <li>
         <div class="app">
-          <span class="name">GPS Logger</span>
+          <img class="app-icon" src="/remotemic/assets/icon.png" alt="RemoteMic icon" width="52" height="52" loading="lazy">
+          <span class="name"><a href="/remotemic/">RemoteMic</a></span>
           <span class="actions">
-            <a class="go" href="/gpslogger/">Site</a>
-            <a class="go" href="https://play.google.com/store/apps/details?id=com.northforceapps.gpslogger&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_gpslogger" rel="noopener">Play</a>
+            <a class="go" href="/remotemic/">Guide &amp; Info</a>
+            <a class="go go-play" href="https://play.google.com/store/apps/details?id=com.stream.remotemic&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_remotemic" rel="noopener">Google Play</a>
           </span>
-          <span class="blurb">Private route recorder and daily timeline. GPX in and out, screen-off logging, live share without a server-side trail.</span>
+          <span class="blurb">Turn your Android phone into a wireless microphone for a Bluetooth speaker, headphones, any browser on Wi-Fi, or a local hotspot.</span>
         </div>
       </li>
       <li>
         <div class="app">
-          <span class="name">CueLoop</span>
+          <img class="app-icon" src="/webcam/assets/icon.png" alt="WebCam icon" width="52" height="52" loading="lazy">
+          <span class="name"><a href="/webcam/">WebCam</a></span>
           <span class="actions">
-            <a class="go" href="/cue-loop/">Site</a>
-            <a class="go" href="https://play.google.com/store/apps/details?id=com.cueloop.app&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_cueloop" rel="noopener">Play</a>
+            <a class="go" href="/webcam/">Guide &amp; Info</a>
+            <a class="go go-play" href="https://play.google.com/store/apps/details?id=com.stream.webcam&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_webcam" rel="noopener">Google Play</a>
           </span>
-          <span class="blurb">Gentle recurring cues on phone and Wear OS — hydration, posture, breaks — on your cadence.</span>
+          <span class="blurb">Use your phone as an instant Wi-Fi camera in any desktop or mobile browser, VLC, or OBS over RTSP — no PC driver and no cloud servers.</span>
         </div>
       </li>
       <li>
         <div class="app">
-          <span class="name">RemoteMic</span>
+          <img class="app-icon" src="/cue-loop/assets/icon.png" alt="CueLoop icon" width="52" height="52" loading="lazy">
+          <span class="name"><a href="/cue-loop/">CueLoop</a></span>
           <span class="actions">
-            <a class="go" href="/remotemic/">Site</a>
-            <a class="go" href="https://play.google.com/store/apps/details?id=com.stream.remotemic&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_remotemic" rel="noopener">Play</a>
+            <a class="go" href="/cue-loop/">Guide &amp; Info</a>
+            <a class="go go-play" href="https://play.google.com/store/apps/details?id=com.cueloop.app&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_cueloop" rel="noopener">Google Play</a>
           </span>
-          <span class="blurb">Turn the phone into a wireless microphone for a speaker, a browser on Wi-Fi, or a hotspot.</span>
+          <span class="blurb">Gentle repeating interval reminders on Android and Wear OS smartwatches — hydration, posture checks, screen breaks, and daily routines.</span>
         </div>
       </li>
       <li>
         <div class="app">
-          <span class="name">WebCam</span>
+          <img class="app-icon" src="/gpslogger/assets/icon.png" alt="GPS Logger icon" width="52" height="52" loading="lazy">
+          <span class="name"><a href="/gpslogger/">GPS Logger</a></span>
           <span class="actions">
-            <a class="go" href="/webcam/">Site</a>
-            <a class="go" href="https://play.google.com/store/apps/details?id=com.stream.webcam&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_webcam" rel="noopener">Play</a>
+            <a class="go" href="/gpslogger/">Guide &amp; Info</a>
+            <a class="go go-play" href="https://play.google.com/store/apps/details?id=com.northforceapps.gpslogger&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_gpslogger" rel="noopener">Google Play</a>
           </span>
-          <span class="blurb">Phone as a Wi-Fi camera. Browser, VLC or OBS over RTSP. No cloud.</span>
+          <span class="blurb">Private route recorder and Google Maps Timeline alternative. Import Timeline or GPX files, record screen-off trips, explore an offline 3D globe, and export anytime.</span>
         </div>
       </li>
       <li>
         <div class="app">
-          <span class="name">Camera Sudoku</span>
+          <img class="app-icon" src="/camerasudoku/assets/icon.png" alt="Camera Sudoku icon" width="52" height="52" loading="lazy">
+          <span class="name"><a href="/camerasudoku/">Camera Sudoku</a></span>
           <span class="actions">
-            <a class="go" href="/camerasudoku/">Site</a>
-            <a class="go" href="https://play.google.com/store/apps/details?id=com.sudoku.camerasudoku&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_camerasudoku" rel="noopener">Play</a>
+            <a class="go" href="/camerasudoku/">Guide &amp; Info</a>
+            <a class="go go-play" href="https://play.google.com/store/apps/details?id=com.sudoku.camerasudoku&amp;referrer=utm_source%3Dnorthforceapps%26utm_medium%3Dorganic%26utm_campaign%3Dhome_camerasudoku" rel="noopener">Google Play</a>
           </span>
-          <span class="blurb">Scan a paper Sudoku with the camera and solve it with step-by-step hints. Recognition runs on the phone; ad-supported, Pro removes ads.</span>
+          <span class="blurb">Scan paper or handwritten Sudoku puzzles with your camera and solve them offline with step-by-step Smart Hints. Ad-supported with a one-time Pro upgrade.</span>
         </div>
       </li>
     </ul>
+    <section class="about" aria-labelledby="about-northforce">
+      <h2 id="about-northforce">About Northforce Apps</h2>
+      <p>Northforce Apps is an independent Android developer studio building focused, offline-capable tools for everyday tasks: wireless audio and camera streaming, repeating habit cues on phone and Wear OS, private location history, and puzzle scanning.</p>
+      <p>Every app is designed around local-first processing and transparent privacy disclosures. Browse all current releases on the <a href="https://play.google.com/store/apps/developer?id=Northforce+Apps" rel="noopener">Northforce Apps Google Play profile</a>, or read each app's privacy policy and setup guides using the links above.</p>
+    </section>
     <footer>
-      <p>Support: <a href="mailto:northforceapps@protonmail.com">northforceapps@protonmail.com</a></p>
+      <span>© 2026 Northforce Apps</span>
+      <span>Support: <a href="mailto:northforceapps@protonmail.com">northforceapps@protonmail.com</a></span>
     </footer>
   </main>
 </body>
